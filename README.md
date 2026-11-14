@@ -18,7 +18,7 @@ Made with React and Express (Node.js).
 
 ## Usage
 
-**Prerequisites:** [Node.js](https://nodejs.org/) (18.14 LTS or later) and npm
+**Prerequisites:** [Node.js](https://nodejs.org/) (18.20 LTS or later) and npm
 
 ### Development
 
@@ -64,4 +64,4 @@ The weather forecast data from [Yr (Norwegian Meteorological Institute and NRK)]
 
 (The aforementioned request limits have been taken into account in this application by caching requests in the Infoscreen's Node.js backend.)
 
-The source code in this repository is licenced with [MIT License](LICENSE).
+The source code in this repository is licensed with [MIT License](LICENSE).

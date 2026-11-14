@@ -1,67 +1,27 @@
 const { mergeWithRules } = require("webpack-merge");
-const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
-const TerserPlugin = require("terser-webpack-plugin");
 
 const commonConfig = require("./webpack.common.js");
 
 const prodConfig = {
   mode: "production",
   devtool: false,
+  target: "browserslist",
   optimization: {
     emitOnErrors: false,
-    minimizer: [
-      new TerserPlugin(),
-      new CssMinimizerPlugin()
-    ],
+    runtimeChunk: { name: (entrypoint) => `runtime-${entrypoint.name}` },
     splitChunks: {
       automaticNameDelimiter: "-",
-      chunks: "async"
-    }
+      chunks: "async",
+    },
   },
   output: {
     filename: "[name].[chunkhash].js",
-    chunkFilename: "[name].[chunkhash].js"
+    chunkFilename: "[name].[chunkhash].js",
+    cssFilename: "[name].[contenthash].css",
+    cssChunkFilename: "[name].[contenthash].css",
   },
-  plugins: [
-    new MiniCssExtractPlugin({
-      filename: "[name].[contenthash].css",
-      chunkFilename: "[name].[contenthash].css"
-    })
-  ],
-  module: {
-    rules: [
-      {
-        test: /\.css$/,
-        use: [
-          MiniCssExtractPlugin.loader,
-          { loader: "css-loader", options: { importLoaders: 1 } },
-          {
-            loader: "postcss-loader",
-            options: {
-              postcssOptions: {
-                plugins: [
-                  "autoprefixer",
-                  "postcss-custom-properties",
-                  "postcss-nested",
-                  "postcss-preset-env"
-                ]
-              }
-            }
-          }
-        ]
-      }
-    ]
-  }
 };
 
 module.exports = mergeWithRules({
   output: "merge",
-  plugins: "prepend",
-  module: {
-    rules: {
-      test: "match",
-      use: "replace"
-    }
-  }
 })(commonConfig, prodConfig);
